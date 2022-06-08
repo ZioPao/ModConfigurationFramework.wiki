@@ -41,7 +41,8 @@ The framework is still really early in development, and I hope to make it better
 	Print("BDR: Loaded Settings");
 
 `MCF_SettingsManager` is the main interface you're gonna use. It's a static class which manages all the mods compatible with it. 
-After you use `MCF_SettingsManager.GetInstance()`, you can setup it. To work, you'll need to fill a `map<string, ref VariableInfo>` which contains all the info needed. These infos are:
+After you use `MCF_SettingsManager.GetInstance()`, you can setup it. 
+To make it work, you'll need to fill a `map<string, ref VariableInfo>` which contains all the info needed. These infos are:
 1. Variable Name
 2. Variable User Friendly Name (will be shown in the menu)
 3. Variable default value
