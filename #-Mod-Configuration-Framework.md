@@ -1,8 +1,6 @@
 ![](https://i.imgur.com/OO2j6wx.png)
 ***
-
-# Mod Configuration Framework
-## Setup
+# Setup
 The framework is still really early in development, and I hope to make it better in due time. For now, the setup is fairly bloated and needs to be manually done by the mod developer. Let's take a look at an example from one of my mods, Better Death Reactions:
 
 	MCF_SettingsManager mcfSettingsManager = MCF_SettingsManager.GetInstance();
@@ -52,6 +50,5 @@ To make it work, you'll need to fill an `OrderedVariablesMap` object which conta
 
 All these parameters are strings. You'll need to cast them to whatever value they were originally later, after you've setup the `MCF_SettingsManager` and you've acquired the Json in a `map<string, string>` variable (in this example, it's `bdrSettings`). 
 
-## In game Menu
-
+# In game Menu
 If you setup everything correctly, when your script starts the framework is gonna create an item for your mod. If the mod didn't trigger it, it won't show anything. That entirely depends WHERE you setup MCF. If you set it up, for example, in a modded script that triggers only when you do something specific, then the mod listing will be added **ONLY AFTER** you actually do that specific something. The better approach would be to setup MCF at the earliest (for example, at the start of the gamemode) to have the settings already in at the start of the game.
