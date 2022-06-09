@@ -52,3 +52,6 @@ All these parameters are strings. You'll need to cast them to whatever value the
 
 # In game Menu
 If you setup everything correctly, when your script starts the framework is gonna create an item for your mod. If the mod didn't trigger it, it won't show anything. That entirely depends WHERE you setup MCF. If you set it up, for example, in a modded script that triggers only when you do something specific, then the mod listing will be added **ONLY AFTER** you actually do that specific something. The better approach would be to setup MCF at the earliest (for example, at the start of the gamemode) to have the settings already in at the start of the game.
+
+# Known Issues
+By default, when you're working on the Workbench, the json containing all your mod settings will be saved to the root folder of your mod. That won't work in the real game, and it'll break stuff, since normally jsons are saved in your profile folder. For now, you'll have to delete the generated json in the root folder of the mod before publishing it since it can conflict with the one in the profile, making MCF unrelieable. A fix is planned.
