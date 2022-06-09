@@ -9,7 +9,8 @@ The framework is still really early in development, and I hope to make it better
 	const string bdrFileNameJson = "BDR_Settings.json";
 	const string BDR_MOD_ID = "596CE5149F3F702A";				
 	OrderedVariablesMap variablesMap = new OrderedVariablesMap();
-		
+	
+	// Composed by the name of the variable, and a VariableInfo struct which contains an user friendly name of the variable and its default value.
 	variablesMap.Set("defaultMainDamping", new VariableInfo("Default Base Damping", "0.00000001"));
 	variablesMap.Set("defaultSecondaryDamping", new VariableInfo("Default Secondary Damping", "0.1"));
 	variablesMap.Set("modifiedSecondaryDamping", new VariableInfo("Modified Secondary Damping", "1.0"));
@@ -29,9 +30,10 @@ The framework is still really early in development, and I hope to make it better
 	{
 		Print("BDR: Loading settings");
 		bdrSettings = mcfSettingsManager.GetModSettings(BDR_MOD_ID);
-		mcfSettingsManager.GetJsonManager(BDR_MOD_ID).SetupUserFriendlyVariableNames(variablesMap);		
+		mcfSettingsManager.GetJsonManager(BDR_MOD_ID).SetUserHelpers(variablesMap);	//Set the correct names in the menu, also the ordering	
 	}
-
+	
+	// Set the local config variables. You can update them in some event to change stuff in real time.
 	defaultMainDamping = bdrSettings.Get("defaultMainDamping").ToFloat();
 	defaultSecondaryDamping = bdrSettings.Get("defaultSecondaryDamping").ToFloat();
 	defaultSecondaryDamping = bdrSettings.Get("modifiedSecondaryDamping").ToFloat();
