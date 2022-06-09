@@ -8,7 +8,7 @@ The framework is still really early in development, and I hope to make it better
 	MCF_SettingsManager mcfSettingsManager = MCF_SettingsManager.GetInstance();
 	const string bdrFileNameJson = "BDR_Settings.json";
 	const string BDR_MOD_ID = "596CE5149F3F702A";				
-	map<string, ref VariableInfo> variablesMap = new map<string, ref VariableInfo>();
+	OrderedVariablesMap variablesMap = new OrderedVariablesMap();
 		
 	variablesMap.Set("defaultMainDamping", new VariableInfo("Default Base Damping", "0.00000001"));
 	variablesMap.Set("defaultSecondaryDamping", new VariableInfo("Default Secondary Damping", "0.1"));
@@ -43,7 +43,7 @@ The framework is still really early in development, and I hope to make it better
 `MCF_SettingsManager` is the main interface you're gonna use. It's a static class which manages all the mods compatible with it. 
 After you use `MCF_SettingsManager.GetInstance()`, you can setup it. 
 
-To make it work, you'll need to fill a `map<string, ref VariableInfo>` which contains all the info needed. These infos are:
+To make it work, you'll need to fill an `OrderedVariablesMap` object which contains all the info needed. These infos are:
 1. Variable Name
 2. Variable User Friendly Name (will be shown in the menu)
 3. Variable default value
