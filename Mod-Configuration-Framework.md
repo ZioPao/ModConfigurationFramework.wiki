@@ -1,7 +1,7 @@
 ![](https://i.imgur.com/OO2j6wx.png)
 ***
 # Setup
-The framework is still really early in development, and I hope to make it better in due time. For now, the setup is fairly bloated and needs to be manually done by the mod developer. Let's take a look at an example from one of my mods, Better Death Reactions:
+The framework is still really early in development, and I hope to make it better in due time. For now, the setup is fairly bloated and needs to be manually done by the mod developer. First things first, you need to download the mod from the workshop and add it as a dependency to your mod. Let's take a look at an example for its implementation from one of my mods, Better Death Reactions:
 
 	MCF_SettingsManager mcfSettingsManager = MCF_SettingsManager.GetInstance();
 	const string bdrFileNameJson = "BDR_Settings.json";
